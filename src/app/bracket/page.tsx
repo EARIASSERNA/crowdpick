@@ -4,18 +4,18 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 
 const groups = [
-  { name: "Group A", teams: ["Argentina", "Denmark", "Japan", "Ghana"] },
-  { name: "Group B", teams: ["Brazil", "Switzerland", "Canada", "Nigeria"] },
-  { name: "Group C", teams: ["France", "South Korea", "Morocco", "Wales"] },
-  { name: "Group D", teams: ["England", "Senegal", "Ecuador", "Scotland"] },
-  { name: "Group E", teams: ["Spain", "Australia", "Cameroon", "Costa Rica"] },
-  { name: "Group F", teams: ["Portugal", "Mexico", "Serbia", "Qatar"] },
-  { name: "Group G", teams: ["Germany", "Colombia", "Poland", "Egypt"] },
-  { name: "Group H", teams: ["Netherlands", "Croatia", "Tunisia", "New Zealand"] },
-  { name: "Group I", teams: ["USA", "Uruguay", "Norway", "South Africa"] },
-  { name: "Group J", teams: ["Italy", "Chile", "Iran", "Panama"] },
-  { name: "Group K", teams: ["Belgium", "Peru", "Ivory Coast", "Jamaica"] },
-  { name: "Group L", teams: ["Austria", "Paraguay", "Saudi Arabia", "Honduras"] },
+  { name: "Group A", teams: ["Mexico", "South Korea", "South Africa", "Czechia"] },
+  { name: "Group B", teams: ["Canada", "Switzerland", "Qatar", "Bosnia-Herzegovina"] },
+  { name: "Group C", teams: ["Brazil", "Morocco", "Scotland", "Haiti"] },
+  { name: "Group D", teams: ["United States", "Paraguay", "Australia", "Turkiye"] },
+  { name: "Group E", teams: ["Germany", "Ecuador", "Ivory Coast", "Curacao"] },
+  { name: "Group F", teams: ["Netherlands", "Japan", "Tunisia", "Sweden"] },
+  { name: "Group G", teams: ["Belgium", "Iran", "Egypt", "New Zealand"] },
+  { name: "Group H", teams: ["Spain", "Uruguay", "Saudi Arabia", "Cape Verde"] },
+  { name: "Group I", teams: ["France", "Senegal", "Norway", "Iraq"] },
+  { name: "Group J", teams: ["Argentina", "Algeria", "Austria", "Jordan"] },
+  { name: "Group K", teams: ["Portugal", "Colombia", "Uzbekistan", "Jamaica"] },
+  { name: "Group L", teams: ["England", "Croatia", "Ghana", "Panama"] },
 ];
 
 const roundNames = [
