@@ -138,6 +138,17 @@ function makeMatchups(roundTeams: Array<string | null>) {
   return matchups;
 }
 
+const bracketGridRows = 64;
+const bracketRowHeight = 72;
+const bracketCardRowSpan = 4;
+
+function getMatchupGridRow(roundIndex: number, matchupIndex: number) {
+  const rowsPerMatchup = bracketCardRowSpan * 2 ** roundIndex;
+  const centerOffset = (rowsPerMatchup - bracketCardRowSpan) / 2;
+
+  return `${matchupIndex * rowsPerMatchup + centerOffset + 1} / span ${bracketCardRowSpan}`;
+}
+
 function getCrowdPercentage(team: string | null, opponent: string | null) {
   if (!team || !opponent) {
     return null;
@@ -147,16 +158,6 @@ function getCrowdPercentage(team: string | null, opponent: string | null) {
   const opponentStrength = mockCrowdStrength[opponent] ?? 50;
 
   return Math.round((teamStrength / (teamStrength + opponentStrength)) * 100);
-}
-
-function getRoundColumnSpacing(roundIndex: number) {
-  return [
-    "gap-5",
-    "gap-12 pt-10",
-    "gap-24 pt-28",
-    "gap-48 pt-56",
-    "gap-96 pt-96",
-  ][roundIndex];
 }
 
 function getPickDetails(
@@ -851,7 +852,7 @@ export default function BracketPage() {
               </div>
 
               <div className="overflow-x-auto overflow-y-hidden pb-5">
-                <div className="grid min-w-[1740px] grid-cols-[repeat(5,250px)_220px] gap-7 pr-4">
+                <div className="grid min-w-[1810px] grid-cols-[repeat(6,250px)] gap-7 pr-4">
                 {rounds.map((round, roundIndex) => (
                   <section key={roundNames[roundIndex]}>
                     <h2 className="mb-4 text-sm font-semibold uppercase tracking-[0.18em] text-slate-300">
@@ -859,9 +860,11 @@ export default function BracketPage() {
                     </h2>
 
                     <div
-                      className={`flex min-h-[2200px] flex-col ${getRoundColumnSpacing(
-                        roundIndex,
-                      )}`}
+                      className="grid"
+                      style={{
+                        gridTemplateRows: `repeat(${bracketGridRows}, ${bracketRowHeight}px)`,
+                        minHeight: `${bracketGridRows * bracketRowHeight}px`,
+                      }}
                     >
                       {round.map(([teamOne, teamTwo], matchupIndex) => {
                         const selectedTeam =
@@ -873,7 +876,13 @@ export default function BracketPage() {
                         return (
                           <div
                             key={`${roundNames[roundIndex]}-${matchupIndex}`}
-                            className="flex min-h-[166px] flex-col border border-slate-700 bg-slate-950/85 p-3 shadow-lg shadow-black/20"
+                            className="flex min-h-[200px] flex-col self-center border border-slate-700 bg-slate-950/85 p-3 shadow-lg shadow-black/20"
+                            style={{
+                              gridRow: getMatchupGridRow(
+                                roundIndex,
+                                matchupIndex,
+                              ),
+                            }}
                           >
                             <p className="mb-2 h-4 text-xs font-medium text-slate-400">
                               Match {matchupIndex + 1}
@@ -958,8 +967,17 @@ export default function BracketPage() {
                   <h2 className="mb-4 text-sm font-semibold uppercase tracking-[0.18em] text-slate-300">
                     Champion
                   </h2>
-                  <div className="flex min-h-[2200px] flex-col justify-center">
-                    <div className="flex min-h-[166px] w-full flex-col justify-center border border-emerald-300/40 bg-slate-950/85 p-4 shadow-lg shadow-black/20">
+                  <div
+                    className="grid"
+                    style={{
+                      gridTemplateRows: `repeat(${bracketGridRows}, ${bracketRowHeight}px)`,
+                      minHeight: `${bracketGridRows * bracketRowHeight}px`,
+                    }}
+                  >
+                    <div
+                      className="flex min-h-[200px] w-full flex-col justify-center self-center border border-emerald-300/40 bg-slate-950/85 p-4 shadow-lg shadow-black/20"
+                      style={{ gridRow: getMatchupGridRow(4, 0) }}
+                    >
                       <p className="text-xs font-semibold uppercase tracking-[0.18em] text-emerald-200">
                         Winner
                       </p>
